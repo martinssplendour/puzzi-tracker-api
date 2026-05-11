@@ -1,0 +1,100 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cycle Compass | Puzzi Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg-shape shape-a" aria-hidden="true"></div>
+  <div class="bg-shape shape-b" aria-hidden="true"></div>
+
+  <main class="app">
+    <header class="hero panel reveal" style="display:flex;justify-content:space-between;align-items:flex-start;gap:1rem;">
+      <div>
+        <p class="eyebrow">Cycle Compass</p>
+        <h1>Puzzi Tracker</h1>
+        <p class="subtle">Track cycle dates, estimate your next period, and keep daily symptom notes privately on this device.</p>
+      </div>
+      <button class="btn ghost" id="logoutBtn" type="button">Log out</button>
+    </header>
+
+    <section class="grid">
+      <article class="panel reveal delay-1">
+        <h2>Cycle settings</h2>
+        <form id="settingsForm" class="stack">
+          <label>
+            Last period start
+            <input id="lastPeriodStart" type="date" required />
+          </label>
+
+          <label>
+            Typical cycle length (days)
+            <input id="cycleLength" type="number" min="20" max="45" value="28" required />
+          </label>
+
+          <label>
+            Typical period length (days)
+            <input id="periodLength" type="number" min="2" max="10" value="5" required />
+          </label>
+
+          <div class="button-row">
+            <button class="btn primary" type="submit">Save settings</button>
+            <button class="btn secondary" id="recordToday" type="button">Record period start today</button>
+            <button class="btn warn" id="clearData" type="button">Clear all data</button>
+          </div>
+        </form>
+      </article>
+
+      <article class="panel reveal delay-2">
+        <h2>Predictions</h2>
+        <div class="metrics">
+          <div class="metric"><p>Next period</p><strong id="nextPeriodDate">-</strong></div>
+          <div class="metric"><p>Days until</p><strong id="daysUntil">-</strong></div>
+          <div class="metric"><p>Upcoming fertile window</p><strong id="fertileWindow">-</strong></div>
+          <div class="metric"><p>Estimated ovulation</p><strong id="ovulationDate">-</strong></div>
+        </div>
+        <div class="phase-row"><span class="phase-label">Current phase</span><span id="phaseBadge" class="phase-badge">-</span></div>
+      </article>
+    </section>
+
+    <section class="panel reveal delay-3">
+      <div class="section-head"><h2>Cycle calendar</h2><div class="calendar-nav"><button class="btn ghost" id="prevMonth" type="button">Previous</button><strong id="monthLabel"></strong><button class="btn ghost" id="nextMonth" type="button">Next</button></div></div>
+      <div class="weekday-row" aria-hidden="true"><span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span></div>
+      <div id="calendar" class="calendar-grid" role="grid" aria-label="Cycle calendar"></div>
+      <div class="legend"><span><i class="dot period"></i>Predicted period</span><span><i class="dot fertile"></i>Fertile window</span><span><i class="dot ovulation"></i>Ovulation</span><span><i class="dot actual"></i>Recorded period start</span><span><i class="dot logged"></i>Daily log saved</span></div>
+    </section>
+
+    <section class="grid">
+      <article class="panel reveal delay-4">
+        <h2>Daily log</h2>
+        <form id="logForm" class="stack">
+          <label>Date<input id="logDate" type="date" required /></label>
+          <label>Mood<select id="mood"><option value="">Select mood</option><option>Great</option><option>Okay</option><option>Low</option><option>Irritable</option><option>Tired</option></select></label>
+          <label>Symptoms<input id="symptoms" type="text" placeholder="e.g., cramps, bloating" /></label>
+          <label>Notes<textarea id="notes" rows="4" placeholder="Anything you want to remember..."></textarea></label>
+          <button class="btn primary" type="submit">Save daily log</button>
+        </form>
+      </article>
+      <article class="panel reveal delay-5"><h2>Recent logs</h2><ul id="logList" class="log-list"></ul></article>
+    </section>
+
+    <section class="panel reveal delay-6"><h2>Period start history</h2><p class="subtle">Use this to improve cycle estimates over time.</p><ul id="periodHistory" class="history-list"></ul><p id="historySummary" class="subtle"></p></section>
+
+    <section class="grid">
+      <article class="panel reveal delay-6"><h2>Companion chat</h2><ul id="chatList" class="log-list"></ul><form id="chatForm" class="stack"><label>Message<input id="chatInput" type="text" placeholder="Ask about your cycle stage, reminders, or predictions..." required /></label><button class="btn primary" type="submit">Send</button></form></article>
+      <article class="panel reveal delay-6"><h2>Reminders</h2><p class="subtle">Cycle stage reminders and check-ins.</p><ul id="notificationList" class="log-list"></ul></article>
+    </section>
+
+    <footer class="panel footer-note reveal delay-6"><p>This tracker provides estimates only and is not medical advice.</p></footer>
+  </main>
+
+  <script src="dashboard.js" defer></script>
+  
+</body>
+</html>
+
