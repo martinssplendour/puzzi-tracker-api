@@ -8,6 +8,25 @@ The project turns the original `bmprogect` work into a cleaner portfolio reposit
 
 The app is deliberately structured as an API-first product foundation: routes, controllers, schemas, services, models, middleware, and database code are separated so new modules can be added without flattening the codebase into one large server file.
 
+## The Work Behind The Project
+
+The main work in this repo was turning a product idea into a backend architecture that can support sensitive personal tracking workflows. The backend is organised by domain modules instead of technical file dumps. Each module has its own routes, controller, schemas, service, and model so the code can grow without losing clarity.
+
+The cycle module contains the largest share of product logic. It supports entries for period dates, symptoms, fertility signals, medication/supplement logs, atypical-cycle overrides, prediction summaries, GP-style reports, and import/export workflows. Atypical-cycle overrides are included because real tracking data can be distorted by illness, travel, stress, medication changes, or other events; the API gives those events a first-class place in the data model.
+
+The companion module was added as a support layer around the tracking data. It handles reminder-style workflows and optional Gemini-backed companion responses, while keeping AI integration separate from core cycle logging. This separation matters because health-adjacent features should still work without an AI provider.
+
+Supabase assets were added to show how the backend could move from in-memory/local development into a managed backend setup. The repository includes migrations, RLS policy direction, storage policy direction, and Edge Function stubs for reminder and report workflows.
+
+## Architecture Decisions
+
+- Feature modules are isolated under `src/modules/` so auth, users, cycle tracking, and companion features can evolve independently.
+- Zod schemas validate API payloads before data reaches service logic.
+- Middleware keeps authentication and error handling out of individual route files.
+- Service classes contain business logic such as prediction, import/export, reminders, and report generation.
+- Supabase migration files document the persistence model rather than hiding it in application code.
+- A lightweight dashboard is preserved in `src/public/` to demonstrate the product flow without requiring a separate frontend repo.
+
 ## Key Features
 
 - TypeScript/Express REST API.
@@ -33,6 +52,15 @@ The app is deliberately structured as an API-first product foundation: routes, c
 - Supabase
 - Vitest
 - Docker
+
+## What This Demonstrates
+
+- Backend architecture for a privacy-sensitive consumer health product.
+- Product thinking around prediction transparency, atypical cycles, inclusive settings, and data portability.
+- REST API implementation with validation and test coverage.
+- Supabase schema and Edge Function planning.
+- Separation of deterministic health-tracking workflows from optional AI companion features.
+- Public cleanup of a raw local project into a documented portfolio repository.
 
 ## Repository Structure
 
@@ -106,6 +134,14 @@ See `.env.example` for the full list. Important variables include:
 - `/api/users` for user profile and preference workflows.
 - `/api/cycle` for cycle, symptom, fertility, medication, override, prediction, report, import, and export workflows.
 - `/api/companion` for companion support and reminder workflows.
+
+## Testing
+
+The repo includes API validation tests using Vitest and Supertest. The tests are intended to verify request validation, route behaviour, and module-level API expectations before connecting the project to production infrastructure.
+
+```bash
+npm test
+```
 
 ## Privacy And Safety
 
