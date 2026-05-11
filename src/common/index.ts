@@ -1,1 +1,1 @@
-export const APP_NAME = "bmprogect";
+export const APP_NAME = "puzzi-tracker-api";

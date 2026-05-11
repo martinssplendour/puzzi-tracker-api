@@ -34,7 +34,7 @@ export function createApp() {
   app.get("/health", (_req, res) => {
     res.status(200).json({
       status: "ok",
-      service: "bmprogect",
+      service: "puzzi-tracker-api",
       timestamp: new Date().toISOString()
     });
   });

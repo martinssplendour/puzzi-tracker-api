@@ -1,4 +1,4 @@
-project_id = "bmprogect"
+project_id = "puzzi-tracker-api"
 
 [api]
 enabled = true
